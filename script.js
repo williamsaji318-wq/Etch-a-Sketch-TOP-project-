@@ -1,4 +1,5 @@
 const container = document.querySelector('#container');
+
 function createGrid() {
     
     for (let i = 0 ; i < 16 ; i++) {
@@ -15,3 +16,9 @@ function createGrid() {
   
 }
 createGrid();
+
+function squareColoring() {
+    const square = document.querySelectorAll('.square')
+    square.forEach( item => item.addEventListener('mouseover',() => item.classList.toggle('marker')));
+}
+squareColoring();

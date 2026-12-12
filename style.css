@@ -39,3 +39,7 @@ body {
 #header h2 {
     font-weight: normal;
 }
+
+.marker {
+    background-color: black;
+}
