@@ -22,3 +22,13 @@ function squareColoring() {
     square.forEach( item => item.addEventListener('mouseover',() => item.classList.toggle('marker')));
 }
 squareColoring();
+
+function resetGrid() {
+    const reset = document.querySelector('button');
+    reset.addEventListener('click', () => {
+        const temp = document.querySelectorAll('.square')
+        temp.forEach(item => item.classList.remove('marker'))
+    })
+}
+
+resetGrid();
