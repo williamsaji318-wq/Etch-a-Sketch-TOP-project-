@@ -1,10 +1,11 @@
 const container = document.querySelector('#container');
 const gridSize = document.querySelector('#gridSize');
-
+createGrid(16);
 gridSize.addEventListener('click',() => {
     while (true) {
         const scale = +prompt('enter the no of squares you want on each side');
         if (scale <= 50) {
+            container.replaceChildren();
             createGrid(scale);
             break;
         } else {
