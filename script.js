@@ -1,6 +1,11 @@
 const container = document.querySelector('#container');
-const gridSize = document.querySelector('#gridSize');
+
 createGrid(16);
+gridScale();
+resetGrid();
+
+function gridScale() {
+const gridSize = document.querySelector('#gridSize');
 gridSize.addEventListener('click',() => {
     while (true) {
         const scale = +prompt('enter the no of squares you want on each side');
@@ -13,6 +18,7 @@ gridSize.addEventListener('click',() => {
         }
     }
 })
+}
 
 function createGrid(scale) {
     
@@ -26,23 +32,26 @@ function createGrid(scale) {
         div.classList.add('square');
         div.style.width = `${500/scale}px`;
         div.style.height = `${500/scale}px`;
+        squareColoring(div);
         row.append(div);
     }  
     }
-    squareColoring();
 }
 
-function squareColoring() {
-    const square = document.querySelectorAll('.square')
-    square.forEach( item => item.addEventListener('mouseenter',() => item.classList.add('marker')));
+function squareColoring(square) {
+    square.addEventListener('mouseenter',()=> {
+    const red = Math.floor((Math.random() * 256))
+    const green = Math.floor((Math.random() * 256))
+    const blue = Math.floor((Math.random() * 256))
+    square.style.backgroundColor = `rgb(${red},${green},${blue})`;
+    })
 }
 
 function resetGrid() {
     const reset = document.querySelector('#reset');
     reset.addEventListener('click', () => {
         const temp = document.querySelectorAll('.square')
-        temp.forEach(item => item.classList.remove('marker'))
+        temp.forEach(item => item.style.backgroundColor = "")
     })
 }
 
-resetGrid();
