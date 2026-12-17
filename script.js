@@ -4,6 +4,7 @@ createGrid(16);
 gridScale();
 resetGrid();
 
+
 function gridScale() {
 const gridSize = document.querySelector('#gridSize');
 gridSize.addEventListener('click',() => {
@@ -32,7 +33,9 @@ function createGrid(scale) {
         div.classList.add('square');
         div.style.width = `${500/scale}px`;
         div.style.height = `${500/scale}px`;
+        div.style.opacity = 1
         squareColoring(div);
+        squareDarkening(div);
         row.append(div);
     }  
     }
@@ -50,8 +53,13 @@ function squareColoring(square) {
 function resetGrid() {
     const reset = document.querySelector('#reset');
     reset.addEventListener('click', () => {
-        const temp = document.querySelectorAll('.square')
-        temp.forEach(item => item.style.backgroundColor = "")
+        const temp = document.querySelectorAll('.square');
+        temp.forEach(item => item.style.backgroundColor = "");
+        temp.forEach(item => item.style.opacity = 1);
     })
 }
 
+function squareDarkening(square) {
+    square.addEventListener('mouseenter',() =>  square.style.opacity = Number(square.style.opacity) - 0.1);
+}
+    
